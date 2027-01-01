@@ -1,16 +1,13 @@
 import firebase_admin
 from firebase_admin import credentials, firestore
-import os
 
 def repair_roles():
-    cred_path = "serviceAccountKey.json"
-    if not os.path.exists(cred_path):
-        print("Credentials not found.")
-        return
-
+    # Authenticate using Application Default Credentials, never a committed key.
     if not firebase_admin._apps:
-        cred = credentials.Certificate(cred_path)
-        firebase_admin.initialize_app(cred)
+        firebase_admin.initialize_app(
+            credentials.ApplicationDefault(),
+            {"projectId": "scanflowai-28230"},
+        )
 
     db = firestore.client()
 

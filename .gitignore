@@ -1,0 +1,10 @@
+# Local credentials and secrets (never commit)
+.env
+.env.*
+!.env.example
+serviceAccountKey.json
+*-firebase-adminsdk-*.json
+.streamlit/secrets.toml
+__pycache__/
+*.pyc
+.venv/

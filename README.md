@@ -36,6 +36,28 @@ To use a real Supabase backend instead of the mock data:
     SUPABASE_KEY = "your_service_role_key"
     ```
 
+## Firebase administration
+
+Do not commit service-account key JSON, API keys, or .env files. If you need to
+run the Firebase migration or repair scripts, use Application Default Credentials
+with authorized access to the ScanFlow Firebase project. On a trusted development
+computer, use the Google Cloud CLI:
+
+```bash
+gcloud auth application-default login
+```
+
+On hosted workloads, prefer an attached service identity or workload identity
+federation. If an external service legitimately requires a service-account key,
+use its secret manager and set GOOGLE_APPLICATION_CREDENTIALS to the private
+file path; do not place the file in source control. Configure GOOGLE_MAPS_API_KEY
+in the environment if the relevant feature needs it.
+
+The migration and repair scripts change Firestore data. Run them only when
+explicitly needed, against the intended project, after reviewing the changes.
+If a credential was ever committed, remove it from the provider by revoking or
+rotating it; deleting the repository file alone does not invalidate the key.
+
 ## 📁 Project Structure
 - `app.py`: Main application entry point.
 - `components/`: UI components (Worklist, Review Panel, Metrics).
